@@ -1,0 +1,2 @@
+<taf-app:container:ghcr.io/taffish/fasttree:2.2.0-r1>
+FastTree ::*ARGV*::
