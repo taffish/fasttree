@@ -1,43 +1,33 @@
-# fasttree
+# FastTree
 
-FastTree packaged as a TAFFISH tool app.
+FastTree estimates phylogenetic trees from protein or nucleotide alignments using an approximate maximum-likelihood method.
 
-FastTree infers approximately-maximum-likelihood phylogenetic trees from
-protein or nucleotide multiple-sequence alignments. This app packages upstream
-FastTree `v2.2.0` as `2.2.0-r1` and builds `FastTree` plus the OpenMP-enabled
-`FastTreeMP` from the pinned upstream C source.
+> If you use TAFFISH in your research, please [cite the TAFFISH paper](https://doi.org/10.1093/bioinformatics/btag825).
 
-## Package Identity
+**TAFFISH Tool** · `fasttree` · `2.2.0-r1` · [Upstream](https://morgannprice.github.io/fasttree/) · [TAFFISH Hub](https://taffish.github.io/en/apps/fasttree/2.2.0-r1/)
 
-- Name: `fasttree`
-- Command: `taf-fasttree`
-- TAFFISH version: `2.2.0-r1`
-- Kind: `tool`
-- Container image: `ghcr.io/taffish/fasttree:2.2.0-r1`
-- Upstream: `morgannprice/fasttree` tag `v2.2.0`
-- Upstream commit: `29c5e62fbcd93230ee325f9c6a17b81f00e3c72a`
-- Runtime version: `FastTree -help` prints `FastTree 2.2.0 Double precision`
-- Upstream license: FastTree.c is GPL-2.0-or-later; the upstream distribution
-  includes a GPL-3.0 license file
-- TAFFISH packaging license: Apache-2.0
+**[Installation](#installation) · [Quick Start](#quick-start) · [Usage](#usage) · [Inputs and Outputs](#inputs-and-outputs) · [Technical Details](#technical-details) · [Citation](#license-and-citation)**
 
-## What Is Included
+## Installation
 
-The image builds from the GitHub tag archive pinned by SHA256:
+New to TAFFISH? [Install TAFFISH](https://github.com/taffish/taffish-docs/blob/main/en/quick-start.en.md#install-taffish) and prepare a supported container backend first.
 
-`db5f0d2d1e2b9099193a3a68a5c44f71166a870a7a4269398b9258b1e3478e12`
+Container platforms: `linux/amd64`, `linux/arm64`.
 
-Packaged commands:
+```sh
+taf update
+taf install fasttree 2.2.0-r1
+```
 
-- `FastTree`: default double-precision single-process executable
-- `FastTreeMP`: OpenMP-enabled executable
-- `fasttree` and `fasttreeMP`: lowercase convenience aliases
-- `CompareToBootstrap.pl`, `CompareTree.pl`, `GammaLogToPaup.pl`, `reroot.pl`
-- `MOTree.pm` next to the Perl helper scripts
+## Quick Start
 
-The image also retains upstream README, changelog, license text, `FastTree.c`,
-web documentation snapshot, `wag.mat`, and source provenance under
-`/opt/fasttree/share/doc/fasttree`.
+Place a protein multiple-sequence alignment in `alignment.fa` and use a new `tree.nwk` path in a writable directory.
+
+```sh
+taf-fasttree-v2.2.0-r1 FastTree -out tree.nwk alignment.fa
+```
+
+Open `tree.nwk` in a Newick viewer to inspect the inferred tree.
 
 ## Usage
 
@@ -93,7 +83,7 @@ mode and tries to run an executable named `alignment.fa`. Use
 `taf-fasttree FastTree alignment.fa ...`, option-leading forms such as
 `taf-fasttree -- -nt alignment.fa ...`, or standard input redirection.
 
-## Common Options
+### Common Options
 
 - `-nt`: nucleotide alignment mode; otherwise protein mode is assumed
 - `-gtr`: GTR model for nucleotide alignments
@@ -110,6 +100,14 @@ This README intentionally does not copy the full upstream manual. Run
 `taf-fasttree -- -expert` or see the upstream documentation for detailed option
 behavior.
 
+### TAFFISH help
+
+```sh
+taf-fasttree-v2.2.0-r1 --help
+```
+
+See [this release on TAFFISH Hub](https://taffish.github.io/en/apps/fasttree/2.2.0-r1/) for the original help and, where available, structured guides, parameters and command previews.
+
 ## Inputs and Outputs
 
 FastTree reads aligned sequences in FASTA or interleaved PHYLIP format. The
@@ -123,7 +121,62 @@ particular, names should be unique, and characters such as `:`, `,`, `(` and
 `)` make downstream Newick parsing difficult unless the relevant upstream
 quoting option is used.
 
-## Platform
+## Technical Details
+
+Release: [v2.2.0-r1](https://github.com/taffish/fasttree/tree/v2.2.0-r1) · [Package manifest](https://github.com/taffish/fasttree/blob/5fce41b024263915c1c1ee2c744e68596d3383e8/taffish.toml) · Image: `ghcr.io/taffish/fasttree:2.2.0-r1`
+
+<details>
+<summary>Package overview</summary>
+
+FastTree packaged as a TAFFISH tool app.
+
+FastTree infers approximately-maximum-likelihood phylogenetic trees from
+protein or nucleotide multiple-sequence alignments. This app packages upstream
+FastTree `v2.2.0` as `2.2.0-r1` and builds `FastTree` plus the OpenMP-enabled
+`FastTreeMP` from the pinned upstream C source.
+
+</details>
+
+<details>
+<summary>Package Identity</summary>
+
+- Name: `fasttree`
+- Command: `taf-fasttree`
+- TAFFISH version: `2.2.0-r1`
+- Kind: `tool`
+- Container image: `ghcr.io/taffish/fasttree:2.2.0-r1`
+- Upstream: `morgannprice/fasttree` tag `v2.2.0`
+- Upstream commit: `29c5e62fbcd93230ee325f9c6a17b81f00e3c72a`
+- Runtime version: `FastTree -help` prints `FastTree 2.2.0 Double precision`
+- Upstream license: FastTree.c is GPL-2.0-or-later; the upstream distribution
+  includes a GPL-3.0 license file
+- TAFFISH packaging license: Apache-2.0
+
+</details>
+
+<details>
+<summary>What Is Included</summary>
+
+The image builds from the GitHub tag archive pinned by SHA256:
+
+`db5f0d2d1e2b9099193a3a68a5c44f71166a870a7a4269398b9258b1e3478e12`
+
+Packaged commands:
+
+- `FastTree`: default double-precision single-process executable
+- `FastTreeMP`: OpenMP-enabled executable
+- `fasttree` and `fasttreeMP`: lowercase convenience aliases
+- `CompareToBootstrap.pl`, `CompareTree.pl`, `GammaLogToPaup.pl`, `reroot.pl`
+- `MOTree.pm` next to the Perl helper scripts
+
+The image also retains upstream README, changelog, license text, `FastTree.c`,
+web documentation snapshot, `wag.mat`, and source provenance under
+`/opt/fasttree/share/doc/fasttree`.
+
+</details>
+
+<details>
+<summary>Platform</summary>
 
 Native container builds are declared for `linux/amd64` and `linux/arm64`. The
 image compiles from source for each target platform and avoids `-march=native`
@@ -134,7 +187,10 @@ The upstream web page also offers prebuilt x86 Linux executables, but this app
 does not use them because source compilation gives native arm64 support and
 keeps CPU feature requirements explicit.
 
-## Smoke Coverage
+</details>
+
+<details>
+<summary>Smoke Coverage</summary>
 
 Smoke tests check:
 
@@ -151,7 +207,10 @@ These checks verify packaging and representative command paths. They do not
 replace biological validation, scaling benchmarks on very large alignments, or
 review of model choice for a real dataset.
 
-## Boundaries
+</details>
+
+<details>
+<summary>Boundaries</summary>
 
 This app packages FastTree itself and its small upstream Perl helper scripts.
 It does not include multiple-sequence aligners, sequence trimming tools,
@@ -161,7 +220,15 @@ datasets. Large upstream example archives and old historical source versions
 are not shipped in the runtime image; the exact compiled `FastTree.c`, license,
 README and provenance are retained.
 
-## License Boundary
+</details>
+
+## License and Citation
+
+TAFFISH packaging: `Apache-2.0`.
+
+Upstream license information: GPL-2.0-or-later for FastTree.c; upstream distribution includes GPL-3.0 LICENSE.
+
+### License Boundary
 
 The TAFFISH app packaging files are licensed under Apache-2.0. The packaged
 upstream FastTree source and helper scripts keep their upstream GPL terms:
@@ -169,7 +236,7 @@ upstream FastTree source and helper scripts keep their upstream GPL terms:
 GPL-3.0 license file. Bundled third-party components, datasets, models and
 external resources keep their own license terms.
 
-## Upstream
+### Upstream
 
 - Upstream repository: <https://github.com/morgannprice/fasttree>
 - Upstream home page: <https://morgannprice.github.io/fasttree/>
@@ -178,3 +245,7 @@ external resources keep their own license terms.
   Approximately Maximum-Likelihood Trees for Large Alignments. PLOS ONE 5:e9490.
 - DOI: <https://doi.org/10.1371/journal.pone.0009490>
 - PMID: 20224823
+
+### Citing TAFFISH
+
+Han K et al. [TAFFISH: shell-native command-level reproducibility for bioinformatics](https://doi.org/10.1093/bioinformatics/btag825). *Bioinformatics*. 2026;42(12):btag825.
