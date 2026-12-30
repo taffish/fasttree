@@ -8,6 +8,13 @@ FastTree estimates phylogenetic trees from protein or nucleotide alignments usin
 
 **[Installation](#installation) · [Quick Start](#quick-start) · [Usage](#usage) · [Inputs and Outputs](#inputs-and-outputs) · [Technical Details](#technical-details) · [Citation](#license-and-citation)**
 
+## What's Included
+
+FastTree 2.2.0 infers trees from existing protein or nucleotide alignments.
+
+- `FastTree` is the default serial program and `FastTreeMP` is the OpenMP build. Their aliases are `fasttree` and `fasttreeMP`.
+- `CompareTree.pl` and `CompareToBootstrap.pl` compare trees and bootstrap results. `reroot.pl` changes the root and `GammaLogToPaup.pl` converts gamma logs for PAUP.
+
 ## Installation
 
 New to TAFFISH? [Install TAFFISH](https://github.com/taffish/taffish-docs/blob/main/en/quick-start.en.md#install-taffish) and prepare a supported container backend first.
