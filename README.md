@@ -8,7 +8,7 @@ FastTree is developed by the [FastTree project](https://morgannprice.github.io/f
 
 **TAFFISH Tool** · `fasttree` · `2.2.0-r1`
 
-📖 **Documentation** — Find installation instructions and package help on [TAFFISH Hub](https://taffish.github.io/en/apps/fasttree/2.2.0-r1/).\
+📖 **Usage guide** — See how to install and use this version on [TAFFISH Hub](https://taffish.github.io/en/apps/fasttree/2.2.0-r1/).\
 📦 **Container images** — Available on [Docker Hub](https://hub.docker.com/r/taffish/fasttree) and [GHCR](https://github.com/taffish/fasttree/pkgs/container/fasttree).
 
 **[Installation](#installation) · [Quick Start](#quick-start) · [Usage](#usage) · [Inputs and Outputs](#inputs-and-outputs) · [Technical Details](#technical-details) · [Citation](#license-and-citation)**
